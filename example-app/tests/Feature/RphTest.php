@@ -21,7 +21,6 @@ beforeEach(function () {
 function rphInput(array $overrides = []): array
 {
     return array_merge([
-        'language' => 'ms',
         'subject_id' => test()->subject->id,
         'school_class_id' => test()->schoolClass->id,
         'topic' => 'Photosynthesis',
@@ -88,7 +87,6 @@ test('RPH generation validates the teacher input', function () {
 test('a teacher can generate an RPH from just the topic and the AI suggests the objectives', function () {
     $this->actingAs($this->teacher->user)
         ->post(route('teacher.rph.generate'), [
-            'language' => 'en',
             'subject_id' => $this->subject->id,
             'school_class_id' => $this->schoolClass->id,
             'topic' => 'Photosynthesis',
@@ -244,24 +242,32 @@ test('My RPH can be searched and filtered', function () {
         ->assertDontSee('RPH Fractions');
 });
 
-test('the demo generator writes the draft in the chosen language', function (string $language, string $expected) {
+test('the RPH is always written in Bahasa Melayu, whatever language the interface uses', function () {
     $this->actingAs($this->teacher->user)
-        ->post(route('teacher.rph.generate'), rphInput(['language' => $language]))
+        ->withSession(['locale' => 'en'])
+        ->post(route('teacher.rph.generate'), rphInput())
         ->assertRedirect(route('teacher.rph.draft'));
 
-    expect(session('rph_draft.content.teaching_activities.0'))->toStartWith($expected);
-})->with([
-    'Bahasa Melayu' => ['ms', 'Set induksi'],
-    'English' => ['en', 'Set induction'],
-]);
-
-test('the RPH language must be Bahasa Melayu or English', function () {
-    $this->actingAs($this->teacher->user)
-        ->post(route('teacher.rph.generate'), rphInput(['language' => 'fr']))
-        ->assertSessionHasErrors('language');
+    expect(session('rph_draft.content.teaching_activities.0'))->toStartWith('Set induksi');
 });
 
-test('the AI prompt asks for SPI 3/1999 elements and the chosen language', function () {
+test('the generator form does not offer a choice of RPH language', function () {
+    $this->actingAs($this->teacher->user)
+        ->get(route('teacher.rph.create'))
+        ->assertOk()
+        ->assertDontSee('name="language"', false);
+});
+
+test('a language sent with the form is ignored and the prompt asks for Bahasa Melayu', function () {
+    config(['ai.provider' => 'openai', 'ai.api_key' => 'k', 'ai.model' => 'm', 'ai.api_url' => 'https://llm.example.test/v1']);
+    Http::fake(['*' => Http::response(['choices' => [['message' => ['content' => '{"learning_objectives":["x"]}']]]])]);
+
+    $this->actingAs($this->teacher->user)->post(route('teacher.rph.generate'), rphInput(['language' => 'en']));
+
+    Http::assertSent(fn (Request $request) => str_contains($request['messages'][1]['content'], '"language": "Bahasa Melayu"'));
+});
+
+test('the AI prompt asks for the SPI 3/1999 elements', function () {
     config(['ai.provider' => 'openai', 'ai.api_key' => 'k', 'ai.model' => 'm', 'ai.api_url' => 'https://llm.example.test/v1']);
     Http::fake(['*' => Http::response(['choices' => [['message' => ['content' => '{"learning_objectives":["x"]}']]]])]);
 

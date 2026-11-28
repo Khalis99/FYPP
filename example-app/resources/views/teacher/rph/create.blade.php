@@ -19,17 +19,16 @@
             @csrf
 
             <x-card title="Your Lesson">
-                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     <x-form.select name="subject_id" label="Subject" :options="$subjectOptions" :value="$inputs['subject_id'] ?? null" placeholder="Choose a subject" required />
                     <x-form.select name="school_class_id" label="Class" :options="$classOptions" :value="$inputs['school_class_id'] ?? null" placeholder="Choose a class" required />
-                    <x-form.select name="language" label="RPH language" :options="$languageOptions" :value="$inputs['language'] ?? 'ms'" required />
                     <x-form.input name="lesson_date" type="date" label="Date" :value="$inputs['lesson_date'] ?? now()->toDateString()" required />
                     <x-form.input name="duration_minutes" type="number" label="Duration in minutes" :value="$inputs['duration_minutes'] ?? 60" min="10" max="300" required />
-                    <div class="sm:col-span-2 lg:col-span-3">
+                    <div class="sm:col-span-2 lg:col-span-4">
                         <x-form.input name="topic" label="What will you teach?" :value="$inputs['topic'] ?? null" required
                                       placeholder="e.g. Photosynthesis: how plants make food" />
                     </div>
-                    <div class="sm:col-span-2 lg:col-span-3">
+                    <div class="sm:col-span-2 lg:col-span-4">
                         <x-form.textarea name="additional_instructions" label="Other information" :value="$inputs['additional_instructions'] ?? null" rows="2"
                                          placeholder="e.g. Include a group activity. Students are weaker in English." />
                     </div>

@@ -6,7 +6,7 @@ namespace App\Services\Ai;
  * Offline stand-in for a real model, used when AI_PROVIDER=demo.
  *
  * It reads the teacher's input (sent as JSON at the end of the user message)
- * and fills a fixed RPH template in Bahasa Melayu or English, so the full
+ * and fills a fixed RPH template in Bahasa Melayu, so the full
  * generate → edit → save flow can be demonstrated without an API key.
  */
 class DemoLlmClient implements LlmClient
@@ -22,9 +22,7 @@ class DemoLlmClient implements LlmClient
             'development' => max($minutes - $induction - $closure, 10),
         ];
 
-        $content = ($input['language'] ?? '') === 'English'
-            ? $this->english($input['topic'] ?? 'the topic', $timing)
-            : $this->malay($input['topic'] ?? 'topik ini', $timing);
+        $content = $this->malay($input['topic'] ?? 'topik ini', $timing);
 
         return json_encode([
             'subject' => $input['subject'] ?? '',
@@ -78,38 +76,6 @@ class DemoLlmClient implements LlmClient
             ],
             'assessment' => "Soal jawab lisan semasa PdP dan satu soalan tiket keluar berkaitan {$topic}. Pencapaian objektif dinilai berdasarkan jawapan murid.",
             'closure' => "Membuat rumusan isi penting {$topic} dan mengaitkannya dengan pelajaran seterusnya.",
-        ];
-    }
-
-    /**
-     * @param  array{induction: int, development: int, closure: int}  $t
-     * @return array<string, string|list<string>>
-     */
-    private function english(string $topic, array $t): array
-    {
-        return [
-            'learning_objectives' => ["Explain the key ideas of {$topic}."],
-            'previous_knowledge' => "Students have encountered everyday examples related to {$topic}.",
-            'teaching_aids' => ['Textbook', 'Whiteboard and markers', 'Worksheet'],
-            'teaching_activities' => [
-                "Set induction ({$t['induction']} min): Show a short real-life example related to {$topic} and ask students what they notice.",
-                "Development ({$t['development']} min): Explain the main concepts of {$topic} step by step, then students work in small groups on a guided task.",
-                "Closure ({$t['closure']} min): Groups share answers and the teacher summarises the key points.",
-            ],
-            'teacher_activities' => [
-                "Asks opening questions to connect {$topic} with students' prior knowledge.",
-                'Explains the key concepts using the teaching aids.',
-                'Guides groups and checks understanding while they work.',
-                'Summarises the lesson and gives feedback.',
-            ],
-            'student_activities' => [
-                'Answer opening questions and share their ideas.',
-                'Take notes on the key concepts.',
-                'Complete the group task and present their answers.',
-                'Ask questions about anything unclear.',
-            ],
-            'assessment' => "Oral questioning during the lesson and a short exit question on {$topic}. Achievement of the objectives is judged from students' answers.",
-            'closure' => "Recap the main points of {$topic} and link them to the next lesson.",
         ];
     }
 

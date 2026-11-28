@@ -193,7 +193,7 @@ class RphController extends Controller
     }
 
     /**
-     * @return array{subjectOptions: array<int, string>, classOptions: array<int, string>, sections: array<string, array{0: string, 1: bool, 2: string}>, languageOptions: array<string, string>}
+     * @return array{subjectOptions: array<int, string>, classOptions: array<int, string>, sections: array<string, array{0: string, 1: bool, 2: string}>}
      */
     private function formOptions(Teacher $teacher): array
     {
@@ -201,7 +201,6 @@ class RphController extends Controller
             'subjectOptions' => $teacher->subjectsTaught()->pluck('name', 'id')->all(),
             'classOptions' => $teacher->classesTaught()->pluck('name', 'id')->all(),
             'sections' => RphContent::SECTIONS,
-            'languageOptions' => RphGenerationService::LANGUAGES,
         ];
     }
 }

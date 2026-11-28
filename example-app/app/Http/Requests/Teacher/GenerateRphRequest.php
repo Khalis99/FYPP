@@ -6,7 +6,6 @@ use App\Models\SchoolClass;
 use App\Models\Subject;
 use App\Services\Rph\RphGenerationService;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Validation\Rule;
 
 class GenerateRphRequest extends TeacherFormRequest
 {
@@ -18,7 +17,6 @@ class GenerateRphRequest extends TeacherFormRequest
     public function rules(): array
     {
         return [
-            'language' => ['required', Rule::in(array_keys(RphGenerationService::LANGUAGES))],
             'subject_id' => ['required', 'integer', 'exists:subjects,id'],
             'school_class_id' => ['required', 'integer', 'exists:school_classes,id'],
             'topic' => ['required', 'string', 'max:255'],
@@ -62,7 +60,7 @@ class GenerateRphRequest extends TeacherFormRequest
         $data = $this->validated();
 
         return [
-            'language' => RphGenerationService::LANGUAGES[$data['language']],
+            'language' => RphGenerationService::OUTPUT_LANGUAGE,
             'subject' => Subject::findOrFail($data['subject_id'])->name,
             'class' => SchoolClass::findOrFail($data['school_class_id'])->name,
             'theme' => $data['theme'] ?? null,

@@ -1,0 +1,1174 @@
+{
+  "id": "80d768fb-437f-4022-8cd4-9a5f1ef8e4d5",
+  "version": "2.0",
+  "name": "Pelita functional tests",
+  "url": "http://127.0.0.1:8000",
+  "tests": [
+    {
+      "id": "f4bed92b-9a88-4ba1-b177-9b5f5cfa7151",
+      "name": "01 Login page loads",
+      "commands": [
+        {
+          "id": "8428914f-d955-4ad3-9838-d06b86ddaafb",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ca15c6a3-d1a5-48b0-bdf1-4a553b9b4b5d",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "385ba9e6-8497-459b-85ea-3ba1b7442281",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0f86be2b-dd50-4a42-a597-a1245f7b7514",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "name=password",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cfab5622-488e-46a0-8cb9-9ca7610e27ca",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Log in to Pelita')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a0e5ba15-77ee-426a-ba69-ef2d0529aafa",
+          "comment": "Language switch is offered on the login page",
+          "command": "assertElementPresent",
+          "target": "css=form[data-language-switch]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "d572b036-587e-4707-9d92-ca8b9929e489",
+      "name": "02 Wrong password is rejected",
+      "commands": [
+        {
+          "id": "4a4b5112-da02-4c1b-b492-0095561234ff",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "757e1b62-4a63-4d0e-a905-ff5132ffb6b9",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "09017edb-ba78-4f48-a1e2-51e7e5e1e7e0",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "260001"
+        },
+        {
+          "id": "a036a7f3-4638-4d66-bb50-518bdf013292",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "not-the-password"
+        },
+        {
+          "id": "64cc9a69-645b-43ca-934b-ad38fd1227b7",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8c0808b7-7196-4f25-9a06-9e17c9888001",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e3b217e3-d0cf-4410-8912-d679ce229dd3",
+          "comment": "A validation error is shown",
+          "command": "assertElementPresent",
+          "target": "css=.form-error",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e3031932-3159-4c7e-8dd6-85c08123fc10",
+          "comment": "The user stays on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "4b42d8a5-99b7-4026-b5fc-30985983d323",
+      "name": "03 Teacher logs in with a staff ID",
+      "commands": [
+        {
+          "id": "028e8ffa-952a-458f-8254-36437939c338",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12bd7ba9-4873-4acf-8ebe-704aa99e71b9",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f85827b4-2814-45a3-9e01-561488162f9c",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "260001"
+        },
+        {
+          "id": "342797cc-0864-4ed0-a870-4fa756960b94",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "d076e45a-6c0a-48c4-85f8-2354d4965c74",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "005e9696-c785-470f-95fa-b381b29dd149",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e86cd008-4e5e-4aab-948d-fe7c51ad2fe4",
+          "comment": "Dashboard greets the teacher",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[contains(normalize-space(.),'Cikgu Nur Aisyah')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "562a1211-2a2b-47c8-a57c-fdcf82403424",
+          "comment": "RPH generator is in the menu",
+          "command": "assertElementPresent",
+          "target": "css=a[href$='/teacher/rph/generator']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62b30ca3-cf84-4314-be7b-9f15de4a2614",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/logout'] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267dc474-92e5-4d4c-8376-f3f6e55976a1",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69909071-3f9f-4deb-9a86-53d75bcc69f1",
+          "comment": "Back on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "0728a9b5-da37-41bc-9d75-f2e8f332f6c5",
+      "name": "04 Teacher pages open",
+      "commands": [
+        {
+          "id": "838c8023-ce86-47c2-8914-ed0c1bc32b80",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5ee85081-6220-4571-8354-c692094a8e87",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "99457383-82bc-43b6-83b8-cd60e35e0cd7",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "260001"
+        },
+        {
+          "id": "12a49566-563c-4817-b2fa-d49186996afb",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "fcbe612d-fc36-469b-9f1f-aea378171fef",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b9576599-61d7-47fe-96f4-2bbc1082ca27",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "55646c01-838d-4aeb-a5ee-ed8aa29ab66b",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/classes",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "886b1f44-15e5-43dc-9ebe-fe02b902bbd7",
+          "comment": "Page header: My Classes",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'My Classes')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "396b7ce2-a5c5-415d-9490-819c3e45ee7a",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/materials",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "07e2be28-111e-47dc-892f-0a91db08fe1d",
+          "comment": "Page header: Teaching Materials",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Teaching Materials')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a9e235ec-10a8-4d37-aa8b-730cd9662ce9",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/assignments",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2c886e1-0b50-4bda-8d35-03e5da59c326",
+          "comment": "Page header: Assignments",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Assignments')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eeec3dbd-f783-4372-8188-13ae4697e363",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/students",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eb26ffc4-4182-42f6-a620-eedcecd26b20",
+          "comment": "Page header: Student Records",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Student Records')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9f4deb91-863d-466c-8ac7-1281e95de9f9",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/timetable",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "51f2e56f-5c58-456d-b38e-d1f7255a00d7",
+          "comment": "Page header: Timetable",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Timetable')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a25bb267-b94a-46e6-9a3e-c1cf6bdd7fe8",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/announcements",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1ab1acfe-fbae-494b-90f2-52ef99342aa4",
+          "comment": "Page header: Announcements",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Announcements')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6024abe7-29ea-474a-8e12-aa90603262ae",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/rph",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b79bd5ed-de36-48b9-9b04-4313afd83492",
+          "comment": "Page header: My RPH",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'My RPH')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "894bb75a-bf7f-42c5-97bd-eaa076c4f644",
+          "comment": "",
+          "command": "open",
+          "target": "/profile",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "126d97df-3445-4df2-b109-90af13ce8678",
+          "comment": "Page header: Profile",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Profile')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62b30ca3-cf84-4314-be7b-9f15de4a2614",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/logout'] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267dc474-92e5-4d4c-8376-f3f6e55976a1",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69909071-3f9f-4deb-9a86-53d75bcc69f1",
+          "comment": "Back on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "722be612-1c3e-43e5-a3a1-724cb11b69cd",
+      "name": "05 Language switch changes the interface",
+      "commands": [
+        {
+          "id": "54a781a0-a3b0-40bf-9cd0-ba31f6920b8b",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3478de35-807f-4851-87ff-9e3f79155e60",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "87793bf0-7a69-4c84-9856-1c9cc673c271",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "260001"
+        },
+        {
+          "id": "7e355203-96c0-4567-8752-4edc47d7353e",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "cf3ab78a-cd8b-441f-b15d-e43cab20adcf",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "50ddf7df-199f-4199-845d-336fe133195b",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0ad7fd64-9d61-4e1c-b1dc-e15bcd0809c3",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/dashboard",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3ef747bf-0f9c-4948-8475-e85a22df4617",
+          "comment": "Switch to Bahasa Melayu",
+          "command": "executeScript",
+          "target": "document.querySelector('form[action$=\"/language/ms\"]').submit(); return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "05d5fefb-9ce9-4689-b82e-807dd3221302",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bd26d361-653a-4434-8838-faaf8ae5b41c",
+          "comment": "Menu is in Bahasa Melayu",
+          "command": "assertElementPresent",
+          "target": "xpath=//aside//a[contains(@href,'/teacher/dashboard')][contains(normalize-space(.),'Papan Pemuka')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4bfb31e3-df1b-4477-82a2-ff2c5e8e7492",
+          "comment": "Switch back to English",
+          "command": "executeScript",
+          "target": "document.querySelector('form[action$=\"/language/en\"]').submit(); return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "00c54365-e1d0-4e46-8924-19b01db461ca",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2ea32ed2-211a-4ca4-a060-ecaba5f0d159",
+          "comment": "Menu is in English again",
+          "command": "assertElementPresent",
+          "target": "xpath=//aside//a[contains(@href,'/teacher/dashboard')][contains(normalize-space(.),'Dashboard')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62b30ca3-cf84-4314-be7b-9f15de4a2614",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/logout'] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267dc474-92e5-4d4c-8376-f3f6e55976a1",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69909071-3f9f-4deb-9a86-53d75bcc69f1",
+          "comment": "Back on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "39825d33-e8d9-44e2-b81d-64f9c8658138",
+      "name": "06 RPH generator creates a draft for review",
+      "commands": [
+        {
+          "id": "c0f6db60-4b43-47d5-b1ef-aac4afac39ae",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "13a75464-466e-45cf-972b-20ff7f90a8fc",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8c0db3dd-4e50-468c-92d1-8e06365c869b",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "260001"
+        },
+        {
+          "id": "717f5707-b2d4-4df6-bfbf-403a8c73ab4f",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "fcd2f51b-2ac3-49db-afaa-a2069ad3042d",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9ca5314-835c-41f4-8b60-3fe2eb4180aa",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "02ce9593-70c0-4141-a0da-df9b9610d5ff",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/rph/generator",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "638eec3b-b958-4e49-985d-9519bec6e7bb",
+          "comment": "",
+          "command": "select",
+          "target": "name=subject_id",
+          "targets": [],
+          "value": "label=Science"
+        },
+        {
+          "id": "528729f1-7a1b-48ed-83f9-8b586f9fe64f",
+          "comment": "",
+          "command": "select",
+          "target": "name=school_class_id",
+          "targets": [],
+          "value": "label=1 Amanah"
+        },
+        {
+          "id": "adf6399b-3e4f-4585-8c5c-d4b3de1a44e7",
+          "comment": "",
+          "command": "type",
+          "target": "name=topic",
+          "targets": [],
+          "value": "Photosynthesis"
+        },
+        {
+          "id": "3db9823c-c85a-4af1-804e-0ee80a68291a",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/rph/generate'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "dd846e04-a81f-4330-ab6d-3f72f22173aa",
+          "comment": "",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0dfbf103-1243-4f6e-82fb-38ba9993e459",
+          "comment": "The draft is shown for review",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[self::h1 or self::h2][contains(normalize-space(.),'Review Your RPH Draft')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "bfc3d137-6544-4523-a26d-13a4a452f7f6",
+          "comment": "Nothing is saved until the teacher saves",
+          "command": "assertElementPresent",
+          "target": "xpath=//button[contains(normalize-space(.),'Save RPH')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e6322e9a-eb9f-41a0-bd30-f659ea13d150",
+          "comment": "Review notice is visible",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[contains(normalize-space(.),'AI-generated content should be reviewed')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62b30ca3-cf84-4314-be7b-9f15de4a2614",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/logout'] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267dc474-92e5-4d4c-8376-f3f6e55976a1",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69909071-3f9f-4deb-9a86-53d75bcc69f1",
+          "comment": "Back on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "a96a862e-fba4-4f6e-b63e-06af475f8368",
+      "name": "07 Teacher cannot open admin pages",
+      "commands": [
+        {
+          "id": "6fe8c38b-ef0b-4b32-b6bd-88bf1bace4f5",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "39592a6b-e737-47d8-a5cd-133e71ae3202",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e34455e-e0f4-445b-996a-2740c62b7a62",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "260001"
+        },
+        {
+          "id": "4d699b27-8338-419d-a2ea-b41f4ca48cf3",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "f8246850-a313-4071-8d57-cb8d2471c2a8",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "762e3db7-0dd3-4bbd-838d-aca0341d47b4",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d48560f6-2062-4f2c-afaa-16a14f4f395c",
+          "comment": "",
+          "command": "open",
+          "target": "/admin/dashboard",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5d7caf86-15eb-4925-9524-dfd6277f4d5a",
+          "comment": "No admin menu for a teacher",
+          "command": "assertElementNotPresent",
+          "target": "css=a[href$='/admin/users']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8cbbb05-b04b-489d-88a5-b5623ec6222b",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f8ed0337-b463-4eac-a572-aaf67fe19861",
+          "comment": "Access is refused",
+          "command": "assertElementPresent",
+          "target": "xpath=//*[self::h1 or self::h2 or self::p][contains(normalize-space(.),'Access denied')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9468ef1-1f93-4f6c-8945-2b9ac7a1ca01",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/dashboard",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62b30ca3-cf84-4314-be7b-9f15de4a2614",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/logout'] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267dc474-92e5-4d4c-8376-f3f6e55976a1",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69909071-3f9f-4deb-9a86-53d75bcc69f1",
+          "comment": "Back on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "a53f9d7f-d8c4-4f6e-b642-2a0882e1d613",
+      "name": "08 Administrator logs in and sees admin pages",
+      "commands": [
+        {
+          "id": "8fb6296a-040c-473a-973e-f63c4f43390e",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "829ee39d-d6d5-4a69-9245-632c3051a9eb",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1366x900",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "885517e5-b98a-4903-8225-721f718a6df0",
+          "comment": "",
+          "command": "type",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": "900001"
+        },
+        {
+          "id": "f704fd94-5004-4925-abd0-9378b4217ba3",
+          "comment": "",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "password"
+        },
+        {
+          "id": "f0878a31-ece0-4176-a2c3-128f4c0c5886",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/login'] button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e776a98d-a75f-4fef-ae21-5cea97087bad",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5497af3e-59a4-4eed-b401-6edb8438d19b",
+          "comment": "Force the English interface so the assertions are stable",
+          "command": "executeScript",
+          "target": "var f=document.querySelector('form[action$=\"/language/en\"]'); if (document.documentElement.lang !== 'en' && f) { f.submit(); } return 1;",
+          "targets": [],
+          "value": "ignore"
+        },
+        {
+          "id": "ff241238-82ce-4e43-95f6-6934e86e528f",
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d0ebf755-9183-4935-927a-12b455e0ae53",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=a[href$='/admin/users']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ae1065ba-34e8-438e-b18f-7f3ee0606413",
+          "comment": "",
+          "command": "open",
+          "target": "/admin/users",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a853612f-bc81-4697-999e-bbf584cb52ef",
+          "comment": "Page header: Users",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Users')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ad5c024f-52e6-4a0e-b2bd-f0e34372c131",
+          "comment": "",
+          "command": "open",
+          "target": "/admin/teachers",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "68a5c3c3-aa13-4ce7-8c42-3531a6b21d2c",
+          "comment": "Page header: Teachers",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Teachers')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "30c6fab8-9893-415b-9690-84be228d1d32",
+          "comment": "",
+          "command": "open",
+          "target": "/admin/students",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b24ccbe3-047e-4b39-97e3-43f702dbc631",
+          "comment": "Page header: Students",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Students')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c91fa809-e387-4dfc-b62d-a682abe62070",
+          "comment": "",
+          "command": "open",
+          "target": "/admin/classes",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "77620cb3-beab-4df8-b93e-0923215e5832",
+          "comment": "Page header: Classes",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Classes')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b847a0aa-95d7-485f-bb5a-b63e550b6635",
+          "comment": "",
+          "command": "open",
+          "target": "/admin/announcements",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "cd4d7895-e268-4266-9de6-0daabb271adc",
+          "comment": "Page header: Announcements",
+          "command": "assertElementPresent",
+          "target": "xpath=//h1[contains(normalize-space(.),'Announcements')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "62b30ca3-cf84-4314-be7b-9f15de4a2614",
+          "comment": "",
+          "command": "click",
+          "target": "css=form[action$='/logout'] button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "267dc474-92e5-4d4c-8376-f3f6e55976a1",
+          "comment": "",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "69909071-3f9f-4deb-9a86-53d75bcc69f1",
+          "comment": "Back on the login page",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "006ef705-be8b-4934-af9a-c5e66717f9e4",
+      "name": "09 Guests are sent to the login page",
+      "commands": [
+        {
+          "id": "efe2a1fe-4c7d-4d03-9c55-7f85ab4e6030",
+          "comment": "",
+          "command": "open",
+          "target": "/login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f0d7260c-b6f9-4205-9d4a-a7c870ab6173",
+          "comment": "",
+          "command": "open",
+          "target": "/teacher/dashboard",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2eb18e3f-d38f-4691-97d1-cfccf633bf66",
+          "comment": "",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e272991e-b21a-4e20-89ee-4bf5ca65f161",
+          "comment": "A guest cannot see the dashboard",
+          "command": "assertElementPresent",
+          "target": "name=staff_id",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "4c104f07-f7f9-4a52-8224-3501963d4acb",
+      "name": "Pelita functional suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 60,
+      "tests": [
+        "f4bed92b-9a88-4ba1-b177-9b5f5cfa7151",
+        "d572b036-587e-4707-9d92-ca8b9929e489",
+        "4b42d8a5-99b7-4026-b5fc-30985983d323",
+        "0728a9b5-da37-41bc-9d75-f2e8f332f6c5",
+        "722be612-1c3e-43e5-a3a1-724cb11b69cd",
+        "39825d33-e8d9-44e2-b81d-64f9c8658138",
+        "a96a862e-fba4-4f6e-b63e-06af475f8368",
+        "a53f9d7f-d8c4-4f6e-b642-2a0882e1d613",
+        "006ef705-be8b-4934-af9a-c5e66717f9e4"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:8000/"
+  ],
+  "plugins": []
+}

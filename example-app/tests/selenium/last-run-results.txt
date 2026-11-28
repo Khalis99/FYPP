@@ -1,0 +1,15 @@
+Pelita functional tests (Selenium IDE project: pelita-functional.side)
+Run: 2026-11-29 (after the RPH language change), headless Chrome 158, target http://127.0.0.1:8000
+
+      √ Running test 01 Login page loads (5153 ms)
+      √ Running test 02 Wrong password is rejected (4336 ms)
+      √ Running test 03 Teacher logs in with a staff ID (9197 ms)
+      √ Running test 04 Teacher pages open (10986 ms)
+      √ Running test 05 Language switch changes the interface (14161 ms)
+      √ Running test 06 RPH generator creates a draft for review (12246 ms)
+      √ Running test 07 Teacher cannot open admin pages (9461 ms)
+      √ Running test 08 Administrator logs in and sees admin pages (9855 ms)
+      √ Running test 09 Guests are sent to the login page (5078 ms)
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Time:        83.278 s
