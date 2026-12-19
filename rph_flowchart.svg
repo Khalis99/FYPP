@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1690" viewBox="0 0 860 1690">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="330" y="17" width="240" height="46" rx="23" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="40" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Start</text>
+<polygon points="276,99 656,99 624,165 244,165" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="115.2" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Teacher opens the RPH generator and enters</text>
+<text x="450" y="132" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">subject, class, topic, date and duration</text>
+<text x="450" y="148.8" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">(other lesson details optional)</text>
+<rect x="300" y="201" width="300" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="228" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Submit the form to generate a draft</text>
+<polygon points="450,286 570,338 450,390 330,338" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="329.9" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Required fields</text>
+<text x="450" y="346.09999999999997" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">present and valid?</text>
+<polygon points="450,420 575,478 450,536 325,478" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="461.8" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Teacher assigned to</text>
+<text x="450" y="478" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">this subject</text>
+<text x="450" y="494.2" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">in this class?</text>
+<rect x="255" y="572" width="390" height="68" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="589.2" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Build the request: system prompt with RPH rules</text>
+<text x="450" y="606" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">and JSON schema, filled lesson details,</text>
+<text x="450" y="622.8000000000001" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">output language Bahasa Melayu</text>
+<rect x="255" y="676" width="390" height="56" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="695.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Send the request to the configured</text>
+<text x="450" y="712.4" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">LLM client (OpenAI-compatible API or demo)</text>
+<polygon points="450,770 570,822 450,874 330,822" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="813.9" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Reply received</text>
+<text x="450" y="830.1" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">without error?</text>
+<rect x="270" y="923" width="360" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="941.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Normalise the reply into the 14 RPH fields</text>
+<text x="450" y="958.4" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">(reflection left empty)</text>
+<rect x="270" y="1011" width="360" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1029.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Keep the draft in the session</text>
+<text x="450" y="1046.3999999999999" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">(inputs, content, provider); nothing saved</text>
+<path d="M260,1130 L282,1099 L614,1099 Q648,1130 614,1161 L282,1161 Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1121.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Show the review page with the AI notice;</text>
+<text x="450" y="1138.3999999999999" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">teacher edits any field</text>
+<polygon points="450,1206 550,1254 450,1302 350,1254" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1245.9" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Teacher’s</text>
+<text x="450" y="1262.1000000000001" font-family="Times New Roman" font-size="13.5" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">choice?</text>
+<rect x="280" y="1344" width="340" height="68" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1361.2" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Validate the edited plan and save it</text>
+<text x="450" y="1378" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">with AI origin and provider;</text>
+<text x="450" y="1394.8" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">clear the session draft</text>
+<path d="M290,1478 L312,1449 L584,1449 Q618,1478 584,1507 L312,1507 Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1469.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Show the saved RPH in the</text>
+<text x="450" y="1486.3999999999999" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">standard RPH layout</text>
+<rect x="290" y="1539" width="320" height="54" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1557.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Teacher may edit, print or</text>
+<text x="450" y="1574.3999999999999" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">download the RPH as a Word file</text>
+<rect x="330" y="1627" width="240" height="46" rx="23" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="450" y="1650" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">End</text>
+<path d="M705,1353 A75,10 0 0 0 855,1353 A75,10 0 0 0 705,1353 L705,1403 A75,10 0 0 0 855,1403 L855,1353" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="780" y="1375.2" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">RPH</text>
+<text x="780" y="1390.8" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">database</text>
+<rect x="30" y="313" width="190" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="125" y="329.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Show validation</text>
+<text x="125" y="346.40000000000003" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">errors on the form</text>
+<polyline points="330,338 220,338" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<text x="322" y="326" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="end" dominant-baseline="central">No</text>
+<polyline points="30,338 18,338" fill="none" stroke="#000" stroke-width="1.4"  />
+<rect x="30" y="453" width="190" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="125" y="469.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Show “not assigned</text>
+<text x="125" y="486.40000000000003" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">to this class” error</text>
+<polyline points="325,478 220,478" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<text x="317" y="466" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="end" dominant-baseline="central">No</text>
+<polyline points="30,478 18,478" fill="none" stroke="#000" stroke-width="1.4"  />
+<rect x="30" y="797" width="190" height="50" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="125" y="813.6" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">Show error message;</text>
+<text x="125" y="830.4" font-family="Times New Roman" font-size="14" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="central">keep the inputs</text>
+<polyline points="330,822 220,822" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<text x="322" y="810" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="end" dominant-baseline="central">No</text>
+<polyline points="30,822 18,822" fill="none" stroke="#000" stroke-width="1.4"  />
+<polyline points="18,1254 18,132 252,132" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="350,1254 18,1254" fill="none" stroke="#000" stroke-width="1.4"  />
+<text x="340" y="1242" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="end" dominant-baseline="central">Change lesson details</text>
+<polyline points="550,1254 838,1254 838,228 600,228" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<text x="560" y="1242" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="start" dominant-baseline="central">Regenerate</text>
+<polyline points="450,63 450,99" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,165 450,201" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,255 450,286" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<text x="458" y="402" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="start" dominant-baseline="central">Yes</text>
+<text x="458" y="548" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="start" dominant-baseline="central">Yes</text>
+<text x="458" y="886" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="start" dominant-baseline="central">Yes</text>
+<polyline points="450,390 450,420" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,536 450,572" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,640 450,676" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,732 450,770" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,874 450,923" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,977 450,1011" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,1065 450,1099" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,1161 450,1206" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,1302 450,1344" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<text x="458" y="1314" font-family="Times New Roman" font-size="13" font-weight="normal" font-style="italic" text-anchor="start" dominant-baseline="central">Save</text>
+<polyline points="450,1412 450,1449" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,1507 450,1539" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="450,1593 450,1627" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+<polyline points="620,1378 705,1378" fill="none" stroke="#000" stroke-width="1.4"  marker-end="url(#a)"/>
+</svg>

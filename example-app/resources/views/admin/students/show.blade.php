@@ -15,9 +15,7 @@
                     <a href="{{ route('admin.classes.show', $student->schoolClass) }}" class="link">{{ $student->schoolClass->name }}</a>
                 @else — @endif
             </dd></div>
-            <div><dt class="text-sm text-slate-500">Email</dt><dd class="break-all">{{ $student->email ?: '—' }}</dd></div>
             <div><dt class="text-sm text-slate-500">Status</dt><dd><x-active-badge :active="$student->is_active" /></dd></div>
-            <div><dt class="text-sm text-slate-500">Submissions recorded</dt><dd>{{ $submissionCount }}</dd></div>
         </dl>
     </x-card>
 </x-layouts.app>

@@ -28,7 +28,6 @@ class StudentRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'student_code' => ['required', 'string', 'max:20', Rule::unique('students')->ignore($studentId)],
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('students')->ignore($studentId)],
             'school_class_id' => ['nullable', 'integer', 'exists:school_classes,id'],
             'is_active' => ['required', 'boolean'],
         ];

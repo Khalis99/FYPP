@@ -7,7 +7,6 @@
                 <div><dt class="text-sm text-slate-500">Name</dt><dd class="font-semibold">{{ $student->name }}</dd></div>
                 <div><dt class="text-sm text-slate-500">Student ID</dt><dd>{{ $student->student_code }}</dd></div>
                 <div><dt class="text-sm text-slate-500">Class</dt><dd><a href="{{ route('teacher.classes.show', $student->schoolClass) }}" class="link">{{ $student->schoolClass->name }}</a></dd></div>
-                <div><dt class="text-sm text-slate-500">Email</dt><dd class="break-all">{{ $student->email ?: '—' }}</dd></div>
             </dl>
             <p class="mt-6 flex items-start gap-2 rounded-md bg-slate-50 p-3 text-sm text-slate-600">
                 <x-icon name="info" class="mt-0.5 size-4" /> Student details can only be changed by the administrator.

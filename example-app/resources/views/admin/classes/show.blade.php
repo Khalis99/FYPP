@@ -42,7 +42,7 @@
                             <label for="student_ids" class="form-label">Select students</label>
                             <select id="student_ids" name="student_ids[]" multiple size="8" class="form-input">
                                 @foreach ($availableStudents as $student)
-                                    <option value="{{ $student->id }}">{{ $student->name }} ({{ $student->student_code }}){{ $student->schoolClass ? ' — '.__('currently in :class', ['class' => $student->schoolClass->name]) : ' — '.__('no class') }}</option>
+                                    <option value="{{ $student->id }}">{{ $student->name }} ({{ $student->student_code }}){{ $student->schoolClass ? '' : ' — '.__('no class') }}</option>
                                 @endforeach
                             </select>
                             <p class="form-hint">Hold Ctrl (or Cmd on Mac) to select more than one student. Students already in another class will be moved.</p>

@@ -17,14 +17,13 @@
             <x-empty-state icon="students" title="No students found" message="Try a different name, student ID or class." />
         @else
             <x-table>
-                <thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th>Email</th><th class="text-right">Action</th></tr></thead>
+                <thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th class="text-right">Action</th></tr></thead>
                 <tbody>
                     @foreach ($students as $student)
                         <tr>
                             <td class="font-medium">{{ $student->name }}</td>
                             <td>{{ $student->student_code }}</td>
                             <td>{{ $student->schoolClass?->name }}</td>
-                            <td class="break-all">{{ $student->email ?: '—' }}</td>
                             <td class="text-right"><a href="{{ route('teacher.students.show', $student) }}" class="link">View profile</a></td>
                         </tr>
                     @endforeach

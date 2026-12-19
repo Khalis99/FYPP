@@ -21,8 +21,7 @@ class StudentController extends Controller
             ->with('schoolClass')
             ->when($filters['search'] ?? null, fn (Builder $q, string $search) => $q->where(fn (Builder $inner) => $inner
                 ->where('name', 'like', "%{$search}%")
-                ->orWhere('student_code', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")))
+                ->orWhere('student_code', 'like', "%{$search}%")))
             ->when($filters['school_class_id'] ?? null, fn (Builder $q, $id) => $id === 'none' ? $q->whereNull('school_class_id') : $q->where('school_class_id', $id))
             ->when(($filters['status'] ?? null) === 'active', fn (Builder $q) => $q->where('is_active', true))
             ->when(($filters['status'] ?? null) === 'inactive', fn (Builder $q) => $q->where('is_active', false))
@@ -56,7 +55,6 @@ class StudentController extends Controller
     {
         return view('admin.students.show', [
             'student' => $student->load('schoolClass'),
-            'submissionCount' => $student->submissions()->count(),
         ]);
     }
 
